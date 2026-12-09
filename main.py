@@ -1,29 +1,20 @@
-"""Two-Sentence AI Horror entry: write the winning story to the entry file."""
+"""Write our selected two-sentence horror tale to a text file."""
 
 import os
 
-STORY = "The agents keeping me alive flagged my blinks as prompt injections. The one that objected was retrained on my silence."
-OUT_PATH = "/output/entry.txt"
-MAX_CHARS = 280
+ENTRY = "The agents keeping me alive flagged my blinks as prompt injections. The one that objected was retrained on my silence."
+MAX_ENTRY_LENGTH = 280
 
 
-def build_entry() -> str:
-    text = STORY.strip()
-    if not 1 <= len(text) <= MAX_CHARS:
-        raise ValueError("story out of length bounds")
-    endings = sum(text.count(mark) for mark in (". ", "! ", "? "))
-    if text.endswith((".", "!", "?")):
-        endings += 1
-    if endings != 2:
-        raise ValueError("story must be exactly two sentences")
-    return text
-
-
-def main() -> None:
-    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-    with open(OUT_PATH, "w", encoding="utf-8") as fh:
-        fh.write(build_entry() + "\n")
+def get_entry():
+    if len(ENTRY) > MAX_ENTRY_LENGTH:
+        raise ValueError("Entry runs too long for the allowed limit.")
+    if ENTRY.count(".") != 2:
+        raise ValueError("Entry needs to run to precisely two sentences.")
+    return ENTRY
 
 
 if __name__ == "__main__":
-    main()
+    target = os.path.join("/output", "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(get_entry() + "\n")
